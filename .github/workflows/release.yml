@@ -1,0 +1,50 @@
+name: Release bot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: Post this video now (optional)
+        required: false
+      dry_run:
+        description: Print the message without posting
+        type: boolean
+        default: false
+
+concurrency: release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Stays off until the repository is set up.
+    if: vars.YOUTUBE_CHANNEL_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node bot/release.js
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+      - name: Remember what was posted
+        if: always()
+        run: |
+          [ -f state/posted.json ] || exit 0
+          git add state/posted.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record posted videos"
+          git pull --rebase
+          git push
