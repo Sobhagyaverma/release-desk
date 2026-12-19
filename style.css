@@ -3,7 +3,7 @@
 body { margin: 0; background: #fff; color: #0f0f0f; font: 15px/1.5 Roboto, system-ui, sans-serif; }
 header { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
 .logo { background: #0f0f0f; color: #fff; border-radius: 6px; padding: 2px 7px; font-weight: 700; }
-h1 { font-size: 1.15rem; margin: 0; }
+h1 { font-size: 1.25rem; margin: 0; }
 h2 { font-size: 1.4rem; margin: 0 0 16px; }
 main { max-width: 1040px; margin: 0 auto; padding: 20px; }
 form { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin-bottom: 10px; }
