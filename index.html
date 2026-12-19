@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Desk</title>
+<meta name="description" content="Hinglish titles, description and hashtags for AI-made songs and short films.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo" aria-hidden="true">RD</span><h1>Release Desk</h1></header>
+
+<main>
+  <form id="form">
+    <label class="grow">Topic <input name="topic" required maxlength="300" placeholder="barish ki raat aur ek purani yaad"></label>
+    <fieldset><legend>Release type</legend>
+      <label><input type="radio" name="type" value="song" checked> Song</label>
+      <label><input type="radio" name="type" value="film"> Short film</label>
+    </fieldset>
+    <button class="primary" id="go">Generate</button>
+  </form>
+
+  <details id="keybox"><summary>Use your own Gemini key</summary>
+    <label>API key (sent with your request, never stored) <input id="userKey" type="password" autocomplete="off"></label>
+  </details>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div class="editor">
+    <section aria-labelledby="details-h">
+      <h2 id="details-h">Details</h2>
+
+      <div class="field">
+        <div class="field-head"><label for="title">Title</label><span id="count">0/100</span></div>
+        <input id="title" placeholder="Generate to get title ideas">
+      </div>
+      <div id="ideas" role="group" aria-label="Title ideas"></div>
+      <div class="actions">
+        <button type="button" data-copy="title">Copy</button>
+        <button type="button" data-regen="titles" disabled>Regenerate</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="description">Description</label></div>
+        <textarea id="description" rows="8" placeholder="Tell viewers about your video"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" data-copy="description">Copy</button>
+        <button type="button" data-regen="description" disabled>Regenerate</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="hashtags">Hashtags</label></div>
+        <textarea id="hashtags" rows="3" placeholder="#hashtags"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" data-copy="hashtags">Copy</button>
+        <button type="button" data-regen="hashtags" disabled>Regenerate</button>
+      </div>
+    </section>
+
+    <aside aria-label="Preview">
+      <div class="thumb">Thumbnail</div>
+      <p id="pv-title">Your title</p>
+      <p id="pv-tags"></p>
+      <p id="pv-desc"></p>
+    </aside>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
