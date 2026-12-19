@@ -5,6 +5,11 @@ Two small tools for releasing AI-made songs and short films on YouTube.
 - **Idea machine** (web page): enter a topic, pick Song or Short film, and get 5 titles, a description and 15 hashtags in Hinglish on a Studio-style upload screen. Regenerate any block.
 - **Release bot** (GitHub Actions): every 15 minutes it looks for new uploads, including Shorts, and posts title and link to Discord and Telegram.
 
+## See it
+
+- Live page: https://release-desk-52bb.vercel.app
+- Discord demo channel: https://discord.gg/XUH9Ss58AD
+
 ## Run the page
 
 Needs Node 22 or newer and a [Gemini API key](https://aistudio.google.com/apikey). No packages to install.
