@@ -70,3 +70,15 @@ test('no key anywhere is 500', async () => {
   assert.equal((await post(input)).code, 500);
   process.env.GEMINI_API_KEY = 'server-key';
 });
+
+test('default model is the fast stable one and failures log the reason', async () => {
+  delete process.env.GEMINI_MODEL;
+  stub(404, { error: { message: 'model not found' } });
+  const logged = [];
+  const original = console.error;
+  console.error = (...a) => logged.push(a.join(' '));
+  try { await post(input); } finally { console.error = original; }
+  assert.ok(calls[0].url.includes('/models/gemini-3.5-flash-lite:'));
+  assert.ok(logged.join().includes('404') && logged.join().includes('model not found'));
+  assert.ok(!logged.join().includes('server-key'));
+});

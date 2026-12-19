@@ -34,7 +34,7 @@ export default async function handler(req, res) {
     const data = await callModel(prompt, schemaFor(input.block), key);
     return res.status(200).json(validate(data, input.block));
   } catch (err) {
-    console.error('generate failed:', err.status ?? err.message);
+    console.error('generate failed:', err.status ?? '', err.message);
     if (err.status === 429) return send(429, 'Free quota is used up. Add your own key below.');
     if (err.status === 401 || err.status === 403) return send(401, 'That API key was rejected.');
     return send(502, 'The AI reply failed. Try again.');
