@@ -9,6 +9,7 @@ Two small tools for releasing AI-made songs and short films on YouTube.
 
 - Live page: https://release-desk-52bb.vercel.app
 - Discord demo channel: https://discord.gg/XUH9Ss58AD
+- Telegram demo channel: https://t.me/releasedesk_demo
 
 ## Run the page
 
