@@ -1,0 +1,43 @@
+# Release Desk
+
+Two small tools for releasing AI-made songs and short films on YouTube.
+
+- **Idea machine** (web page): enter a topic, pick Song or Short film, and get 5 titles, a description and 15 hashtags in Hinglish on a Studio-style upload screen. Regenerate any block.
+- **Release bot** (GitHub Actions): every 15 minutes it looks for new uploads, including Shorts, and posts title and link to Discord and Telegram.
+
+## Run the page
+
+Needs Node 22 or newer and a [Gemini API key](https://aistudio.google.com/apikey). No packages to install.
+
+```bash
+cp .env.example .env.local   # add GEMINI_API_KEY
+npm run dev                  # http://localhost:3000
+npm test
+```
+
+Deploy: import the repo in Vercel and add the `GEMINI_API_KEY` environment variable.
+
+## Set up the bot
+
+In the repository, under Settings → Secrets and variables → Actions:
+
+| Name | Kind | What it is |
+|---|---|---|
+| `YOUTUBE_API_KEY` | secret | Key with "YouTube Data API v3" enabled |
+| `YOUTUBE_CHANNEL_ID` | variable | Starts with `UC`. The bot stays off until this is set |
+| `DISCORD_WEBHOOK_URL` | secret | Channel settings → Integrations → Webhooks |
+| `TELEGRAM_BOT_TOKEN` | secret | From @BotFather |
+| `TELEGRAM_CHAT_ID` | variable | `@yourchannel`, with the bot added as admin |
+
+Run it from Actions → Release bot → Run workflow. The first run records existing videos and posts nothing. Give a video ID to post that one, or tick `dry_run` to only print the message.
+
+## Limits
+
+- The page uses a free Gemini quota that can run out. "Use your own Gemini key" covers that; the key passes through the server and is not stored.
+- The rate limit (5 requests a minute per visitor) resets when the server restarts.
+- GitHub can run schedules late, and disables them in a public repo after 60 days without activity.
+- A premiere or scheduled stream may be posted before it starts.
+
+## How it was built
+
+Plain HTML, CSS and JavaScript, one Vercel function, Node's built-in test runner. Built with Claude Code.
