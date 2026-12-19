@@ -3,5 +3,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test test/*.test.js", "dev": "node --env-file=.env.local dev.js" }
+  "scripts": { "test": "node --test test/*.test.js", "dev": "node --env-file=.env.local dev.js",
+    "watch": "node --env-file=.env.local bot/watch.js" }
 }

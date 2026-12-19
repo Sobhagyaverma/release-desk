@@ -37,6 +37,10 @@ In the repository, under Settings → Secrets and variables → Actions:
 
 Run it from Actions → Release bot → Run workflow. The first run records existing videos and posts nothing. Give a video ID to post that one, or tick `dry_run` to only print the message.
 
+## Post within seconds
+
+GitHub's schedule is often late. To post right away, for example while recording a demo, put the bot values in `.env.local` and run `npm run watch`. It checks every 15 seconds for up to an hour.
+
 ## Limits
 
 - The page uses a free Gemini quota that can run out. "Use your own Gemini key" covers that; the key passes through the server and is not stored.
